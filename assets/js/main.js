@@ -17,7 +17,8 @@ function getRootPrefix() {
   const depth = Math.max(0, parts.length - (isFile ? 1 : 0));
   // Bei Verzeichnis-URL (endet auf /) zeigt depth auf den Ordner selbst.
   // Wir wollen relativ zur aktuellen HTML-Datei: identisch, da index.html implizit.
-  return '../'.repeat(isFile ? depth : depth);
+  // Root bekommt './', damit {{ROOT}} allein als Link zur Startseite taugt (kein /index.html-Duplikat).
+  return depth ? '../'.repeat(depth) : './';
 }
 function resolveRootToken(s) { return (s || '').replace(/\{\{ROOT\}\}/g, getRootPrefix()); }
 
@@ -60,7 +61,7 @@ function highlightActiveNav() {
   const dir = window.location.pathname.split('/').slice(-2, -1)[0] || '';
   document.querySelectorAll('.nav-links a, [data-mobile-menu] a').forEach(a => {
     const href = a.getAttribute('href'); if (!href) return;
-    const target = href.split('/').pop().split('#')[0];
+    const target = href.split('/').pop().split('#')[0] || 'index.html';
     const inDjSection = dir === 'dj' && href.includes('dj.html');
     if (target === path || inDjSection) a.setAttribute('aria-current', 'page');
   });

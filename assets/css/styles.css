@@ -536,6 +536,9 @@ p { text-wrap: pretty; }
   transition: background .2s var(--ease), color .2s, transform .2s;
 }
 .chip:hover { background: var(--espresso); color: var(--creme); transform: translateY(-2px); }
+/* Stadt-Leiste unter den Angebots-Karten (Startseite) */
+.city-links { justify-content: center; align-items: center; margin-top: clamp(2rem, 4vw, 3rem); }
+.city-links__label { flex-basis: 100%; text-align: center; font-weight: 600; color: var(--espresso-2); margin-bottom: .2rem; }
 
 /* Timeline (Bandgeschichte) */
 .timeline { position: relative; padding-left: 2rem; }
